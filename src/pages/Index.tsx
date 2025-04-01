@@ -9,7 +9,7 @@ import { defaultClubs } from "@/data/clubData";
 import { MapPin, BarChart } from "lucide-react";
 import NavBar from "@/components/NavBar";
 import BottomNav from "@/components/BottomNav";
-import AppLogo from "./AppLogo";
+import AppLogo from "@/components/AppLogo";
 
 const Index = () => {
   const { settings, updateSettings } = useSettings();

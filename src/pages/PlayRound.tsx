@@ -7,6 +7,7 @@ import { useToast } from "@/components/ui/use-toast";
 import { sampleCourses } from "@/data/courseData";
 import { GolfCourse } from "@/types/golf";
 import NavBar from "@/components/NavBar";
+import BottomNav from "@/components/BottomNav";
 
 const PlayRound = () => {
   const { courseId } = useParams<{ courseId: string }>();
