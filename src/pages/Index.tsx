@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 import { useSettings } from "@/context/SettingsContext";
 import { SkillLevel } from "@/types/golf";
@@ -23,13 +22,9 @@ const Index = () => {
       <NavBar />
       
       <div className="container mx-auto px-4 py-8">
-        <div className="mb-8 text-center">
-          <AppLogo size="lg" />
-          <h1 className="text-3xl font-bold text-gray-800 mb-2">Welcome to Fore</h1>
-          <p className="text-gray-600 max-w-2xl mx-auto">
-            Your smart golf companion for accurate yardages, club recommendations, 
-            course navigation, and score tracking.
-          </p>
+        <div className="mb-8 flex flex-col items-center">
+          <AppLogo size="lg" showText={false} />
+          <h1 className="text-3xl font-bold text-gray-800 mt-2">Fore</h1>
         </div>
         
         <div className="mb-8 max-w-md mx-auto">

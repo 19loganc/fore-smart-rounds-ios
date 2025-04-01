@@ -18,21 +18,41 @@ const PlayRound = () => {
   const [loading, setLoading] = useState(true);
   const [position, setPosition] = useState<GeolocationCoordinates | null>(null);
   const [watchId, setWatchId] = useState<number | null>(null);
+  const [distance, setDistance] = useState<number | null>(null);
   
   // Get course details
   useEffect(() => {
-    const foundCourse = sampleCourses.find(c => c.id === courseId);
-    if (foundCourse) {
-      setCourse(foundCourse);
-    } else {
-      toast({
-        title: "Course not found",
-        description: "We couldn't find the selected course.",
-        variant: "destructive",
-      });
-      navigate("/courses");
-    }
-    setLoading(false);
+    const fetchCourse = async () => {
+      try {
+        const foundCourse = sampleCourses.find(c => c.id === courseId);
+        if (foundCourse) {
+          setCourse(foundCourse);
+          toast({
+            title: "Course loaded",
+            description: `Playing at ${foundCourse.name}`,
+          });
+        } else {
+          toast({
+            title: "Course not found",
+            description: "We couldn't find the selected course.",
+            variant: "destructive",
+          });
+          navigate("/courses");
+        }
+      } catch (error) {
+        console.error("Error loading course:", error);
+        toast({
+          title: "Error loading course",
+          description: "There was a problem loading the course details.",
+          variant: "destructive",
+        });
+        navigate("/courses");
+      } finally {
+        setLoading(false);
+      }
+    };
+    
+    fetchCourse();
   }, [courseId, navigate, toast]);
 
   // Start GPS tracking
@@ -49,6 +69,13 @@ const PlayRound = () => {
     const id = navigator.geolocation.watchPosition(
       (position) => {
         setPosition(position.coords);
+        // Simulate distance calculation if we have a course
+        if (course) {
+          // Calculate simple distance to the current hole pin (simulated)
+          const holeNumber = Math.max(1, Math.min(currentHole, course.holes));
+          const simulatedDistance = 245 - (holeNumber * 5); // Just a simple simulation
+          setDistance(simulatedDistance);
+        }
       },
       (error) => {
         console.error("Error tracking location:", error);
@@ -69,7 +96,24 @@ const PlayRound = () => {
         navigator.geolocation.clearWatch(watchId);
       }
     };
-  }, [toast]);
+  }, [course, currentHole, toast]);
+
+  const getRecommendedClub = (distance: number) => {
+    if (distance > 230) return "Driver";
+    if (distance > 200) return "3 Wood";
+    if (distance > 180) return "5 Wood";
+    if (distance > 170) return "3 Iron";
+    if (distance > 160) return "4 Iron";
+    if (distance > 150) return "5 Iron";
+    if (distance > 140) return "6 Iron";
+    if (distance > 130) return "7 Iron";
+    if (distance > 120) return "8 Iron";
+    if (distance > 110) return "9 Iron";
+    if (distance > 100) return "Pitching Wedge";
+    if (distance > 80) return "Gap Wedge";
+    if (distance > 60) return "Sand Wedge";
+    return "Lob Wedge";
+  };
 
   if (loading) {
     return (
@@ -101,7 +145,7 @@ const PlayRound = () => {
     <div className="min-h-screen bg-gray-50">
       <NavBar />
       
-      <div className="container mx-auto px-4 py-6">
+      <div className="container mx-auto px-4 py-6 pb-20">
         <div className="flex items-center mb-4">
           <Button 
             variant="outline" 
@@ -156,44 +200,51 @@ const PlayRound = () => {
         </div>
         
         <div className="mb-6 p-4 bg-white rounded-xl shadow-md">
-          <h2 className="text-lg font-semibold mb-3">Course Map</h2>
+          <h2 className="text-lg font-semibold mb-3">Course Location</h2>
           
-          <div className="bg-gray-200 rounded-lg h-64 mb-4 flex items-center justify-center">
-            <div className="text-center p-4">
-              <Compass className="h-10 w-10 mx-auto mb-2 text-gray-400" />
-              <p className="text-sm text-gray-500">Map integration coming soon</p>
-              <p className="text-xs text-gray-400 mt-1">
-                Using GPS to track your position on the course
-              </p>
-            </div>
+          <div className="bg-gray-200 rounded-lg h-64 mb-4 relative overflow-hidden">
+            {/* Display an iframe with Apple Maps for the course location */}
+            <iframe 
+              title="Course Map"
+              className="absolute inset-0 w-full h-full border-none"
+              src={`https://maps.apple.com/?q=${encodeURIComponent(course.name)}&ll=${course.location.latitude},${course.location.longitude}&z=15&t=m`}
+              allowFullScreen
+            ></iframe>
+            
+            {/* Overlay position info on the map */}
+            {position && (
+              <div className="absolute bottom-0 left-0 right-0 bg-white bg-opacity-90 p-3">
+                <p className="text-sm font-medium">Your current position</p>
+                <p className="text-xs text-gray-600">
+                  {position.latitude.toFixed(5)}, {position.longitude.toFixed(5)}
+                </p>
+              </div>
+            )}
           </div>
-          
-          {position && (
-            <div className="p-3 bg-gray-100 rounded-lg">
-              <p className="text-sm">
-                <span className="font-medium">Your position: </span>
-                {position.latitude.toFixed(5)}, {position.longitude.toFixed(5)}
-              </p>
-              <p className="text-sm">
-                <span className="font-medium">Accuracy: </span>
-                {position.accuracy.toFixed(1)} meters
-              </p>
-            </div>
-          )}
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="bg-white rounded-xl shadow-md p-4">
             <h2 className="text-lg font-semibold mb-3">Distance to Pin</h2>
             <div className="text-center">
-              <p className="text-3xl font-bold text-golf-green">245 yards</p>
-              <p className="text-sm text-gray-500 mt-1">Recommended Club: 3 Wood</p>
+              <p className="text-3xl font-bold text-golf-green">{distance || "---"} yards</p>
+              <p className="text-sm text-gray-500 mt-1">
+                Recommended Club: {distance ? getRecommendedClub(distance) : "---"}
+              </p>
             </div>
           </div>
           
           <div className="bg-white rounded-xl shadow-md p-4">
             <h2 className="text-lg font-semibold mb-3">Shot Tracker</h2>
-            <Button className="w-full bg-golf-green hover:bg-golf-green-dark">
+            <Button 
+              className="w-full bg-golf-green hover:bg-golf-green-dark"
+              onClick={() => {
+                toast({
+                  title: "Shot recorded",
+                  description: `Shot recorded at hole ${currentHole}`,
+                });
+              }}
+            >
               Record Shot
             </Button>
           </div>
