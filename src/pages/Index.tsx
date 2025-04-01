@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 import { useSettings } from "@/context/SettingsContext";
 import { SkillLevel } from "@/types/golf";
@@ -6,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
 import { defaultClubs } from "@/data/clubData";
-import { Golf, MapPin, BarChart, Settings } from "lucide-react";
+import { GolfBall, MapPin, BarChart, Settings } from "lucide-react";
 import NavBar from "@/components/NavBar";
 
 const Index = () => {
@@ -85,7 +84,7 @@ const Index = () => {
           </Link>
           
           <Link to="/clubs" className="golf-card p-6 text-center hover:bg-gray-50 transition-colors">
-            <Golf className="h-12 w-12 mx-auto mb-4 text-golf-green" />
+            <GolfBall className="h-12 w-12 mx-auto mb-4 text-golf-green" />
             <h2 className="text-xl font-bold mb-2">Your Clubs</h2>
             <p className="text-gray-600 text-sm">
               View and customize your club distances for accurate recommendations.

@@ -1,7 +1,6 @@
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Menu, X, Golf, User, Map, BarChart } from "lucide-react";
+import { Menu, X, GolfBall, User, Map, BarChart } from "lucide-react";
 import { useSettings } from "@/context/SettingsContext";
 
 const NavBar = () => {
@@ -9,7 +8,7 @@ const NavBar = () => {
   const { settings } = useSettings();
 
   const navItems = [
-    { name: "Home", path: "/", icon: <Golf className="mr-2 h-5 w-5" /> },
+    { name: "Home", path: "/", icon: <GolfBall className="mr-2 h-5 w-5" /> },
     { name: "Courses", path: "/courses", icon: <Map className="mr-2 h-5 w-5" /> },
     { name: "Stats", path: "/stats", icon: <BarChart className="mr-2 h-5 w-5" /> },
     { name: "Profile", path: "/profile", icon: <User className="mr-2 h-5 w-5" /> },
@@ -21,7 +20,7 @@ const NavBar = () => {
         <div className="flex justify-between h-16">
           <div className="flex items-center">
             <Link to="/" className="flex-shrink-0 flex items-center">
-              <Golf className="h-8 w-8" />
+              <GolfBall className="h-8 w-8" />
               <span className="ml-2 text-xl font-bold">Fore</span>
             </Link>
             <div className="hidden md:ml-6 md:flex md:space-x-4">

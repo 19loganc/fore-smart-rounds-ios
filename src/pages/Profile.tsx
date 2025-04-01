@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/components/ui/use-toast";
-import { User, Save, Golf } from "lucide-react";
+import { User, Save, GolfBall } from "lucide-react";
 
 const Profile = () => {
   const { settings, updateSettings } = useSettings();
@@ -78,7 +78,7 @@ const Profile = () => {
             
             <div className="golf-card p-6">
               <h2 className="text-xl font-bold mb-4 flex items-center">
-                <Golf className="h-5 w-5 mr-2" />
+                <GolfBall className="h-5 w-5 mr-2" />
                 App Settings
               </h2>
               
