@@ -11,6 +11,7 @@ import Courses from "./pages/Courses";
 import Clubs from "./pages/Clubs";
 import Stats from "./pages/Stats";
 import Profile from "./pages/Profile";
+import PlayRound from "./pages/PlayRound";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -25,6 +26,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/courses" element={<Courses />} />
+            <Route path="/play/:courseId" element={<PlayRound />} />
             <Route path="/clubs" element={<Clubs />} />
             <Route path="/stats" element={<Stats />} />
             <Route path="/profile" element={<Profile />} />

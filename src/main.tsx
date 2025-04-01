@@ -3,16 +3,15 @@ import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
 
-// Register the manifest.json for PWA
+// Register service worker for PWA
 if ('serviceWorker' in navigator) {
-  // This is a simplified approach - in a production app you would want a more robust service worker
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/manifest.json')
+    navigator.serviceWorker.register('/sw.js')
       .then(registration => {
-        console.log('PWA manifest registered with scope:', registration.scope);
+        console.log('PWA service worker registered:', registration.scope);
       })
       .catch(error => {
-        console.error('PWA manifest registration failed:', error);
+        console.error('PWA service worker registration failed:', error);
       });
   });
 }

@@ -10,9 +10,9 @@ interface CourseCardProps {
 
 const CourseCard = ({ course }: CourseCardProps) => {
   return (
-    <div className="golf-card mb-4">
+    <div className="bg-white rounded-xl shadow-sm overflow-hidden transition-shadow hover:shadow-md">
       <div 
-        className="h-48 w-full bg-cover bg-center"
+        className="h-36 w-full bg-cover bg-center"
         style={{ 
           backgroundImage: course.imageUrl 
             ? `url(${course.imageUrl})` 
@@ -20,7 +20,7 @@ const CourseCard = ({ course }: CourseCardProps) => {
         }}
       ></div>
       <div className="p-4">
-        <h3 className="text-xl font-bold mb-2">{course.name}</h3>
+        <h3 className="text-lg font-bold mb-2 text-gray-800">{course.name}</h3>
         <div className="flex items-center text-gray-600 mb-2">
           <MapPin className="h-4 w-4 mr-2" />
           <span className="text-sm">{course.address}</span>
@@ -47,7 +47,7 @@ const CourseCard = ({ course }: CourseCardProps) => {
               className="flex items-center"
             >
               <a href={course.website} target="_blank" rel="noopener noreferrer">
-                Website <ExternalLink className="h-4 w-4 ml-1" />
+                <ExternalLink className="h-4 w-4" />
               </a>
             </Button>
           )}

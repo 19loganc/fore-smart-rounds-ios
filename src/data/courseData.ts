@@ -26,6 +26,7 @@ export const sampleCourses: GolfCourse[] = [
     website: "https://www.masters.com",
     imageUrl: "https://images.unsplash.com/photo-1590934802187-fcbf8e5ff70c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2874&q=80"
   },
+  // UK Golf Courses
   {
     id: "st-andrews",
     name: "St Andrews Links",
@@ -39,34 +40,102 @@ export const sampleCourses: GolfCourse[] = [
     imageUrl: "https://images.unsplash.com/photo-1595841055375-8d245dce9c24?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80"
   },
   {
-    id: "torrey-pines",
-    name: "Torrey Pines Golf Course",
+    id: "royal-portrush",
+    name: "Royal Portrush Golf Club",
     location: {
-      latitude: 32.9141,
-      longitude: -117.2471
+      latitude: 55.2016,
+      longitude: -6.6389
     },
-    address: "11480 N Torrey Pines Rd, La Jolla, CA 92037",
+    address: "Dunluce Rd, Portrush BT56 8JQ, United Kingdom",
     holes: 18,
-    website: "https://www.torreypinesgolfcourse.com",
+    website: "https://www.royalportrushgolfclub.com",
     imageUrl: "https://images.unsplash.com/photo-1587174486074-ce9ceb0a888d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80"
   },
   {
-    id: "bethpage-black",
-    name: "Bethpage Black Course",
+    id: "royal-birkdale",
+    name: "Royal Birkdale Golf Club",
     location: {
-      latitude: 40.7413,
-      longitude: -73.4653
+      latitude: 53.6097,
+      longitude: -3.0072
     },
-    address: "99 Quaker Meeting House Rd, Farmingdale, NY 11735",
+    address: "Waterloo Rd, Southport PR8 2LX, United Kingdom",
     holes: 18,
-    website: "https://parks.ny.gov/golf/11/details.aspx",
+    website: "https://www.royalbirkdale.com",
     imageUrl: "https://images.unsplash.com/photo-1580155955583-a32f26fa40be?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80"
+  },
+  {
+    id: "royal-troon",
+    name: "Royal Troon Golf Club",
+    location: {
+      latitude: 55.5356,
+      longitude: -4.6581
+    },
+    address: "Craigend Rd, Troon KA10 6EP, United Kingdom",
+    holes: 18,
+    website: "https://www.royaltroon.co.uk",
+    imageUrl: "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+  },
+  {
+    id: "wentworth",
+    name: "Wentworth Club",
+    location: {
+      latitude: 51.3943,
+      longitude: -0.6002
+    },
+    address: "Wentworth Dr, Virginia Water GU25 4LS, United Kingdom",
+    holes: 18,
+    website: "https://www.wentworthclub.com",
+    imageUrl: "https://images.unsplash.com/photo-1593111774240-d529f12cf4bb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80"
+  },
+  {
+    id: "carnoustie",
+    name: "Carnoustie Golf Links",
+    location: {
+      latitude: 56.5001,
+      longitude: -2.7120
+    },
+    address: "Links Parade, Carnoustie DD7 7JE, United Kingdom",
+    holes: 18,
+    website: "https://www.carnoustiegolflinks.com",
+    imageUrl: "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
   }
 ];
 
-export function getNearestCourses(latitude: number, longitude: number, limit: number = 10): GolfCourse[] {
+// Filter UK courses
+export const ukCourses = sampleCourses.filter(course => 
+  course.address.includes("United Kingdom")
+);
+
+// Calculate distance between two coordinates in miles using the Haversine formula
+function calculateDistance(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const R = 3959; // Radius of the earth in miles
+  const dLat = deg2rad(lat2 - lat1);
+  const dLon = deg2rad(lon2 - lon1);
+  const a = 
+    Math.sin(dLat/2) * Math.sin(dLat/2) +
+    Math.cos(deg2rad(lat1)) * Math.cos(deg2rad(lat2)) * 
+    Math.sin(dLon/2) * Math.sin(dLon/2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)); 
+  const distance = R * c; // Distance in miles
+  return Math.round(distance * 10) / 10; // Round to 1 decimal place
+}
+
+function deg2rad(deg: number): number {
+  return deg * (Math.PI/180);
+}
+
+// Get nearest courses with country filter option
+export function getNearestCourses(
+  latitude: number, 
+  longitude: number, 
+  countryFilter?: 'UK' | 'All',
+  limit: number = 10
+): GolfCourse[] {
+  // Filter courses based on country if specified
+  const coursesToSearch = countryFilter === 'UK' ? ukCourses : sampleCourses;
+  
   // Calculate distance for each course from the given coordinates
-  const coursesWithDistance = sampleCourses.map(course => {
+  const coursesWithDistance = coursesToSearch.map(course => {
     const distance = calculateDistance(
       latitude, 
       longitude, 
@@ -86,20 +155,41 @@ export function getNearestCourses(latitude: number, longitude: number, limit: nu
     .slice(0, limit);
 }
 
-// Calculate distance between two coordinates in miles using the Haversine formula
-function calculateDistance(lat1: number, lon1: number, lat2: number, lon2: number): number {
-  const R = 3959; // Radius of the earth in miles
-  const dLat = deg2rad(lat2 - lat1);
-  const dLon = deg2rad(lon2 - lon1);
-  const a = 
-    Math.sin(dLat/2) * Math.sin(dLat/2) +
-    Math.cos(deg2rad(lat1)) * Math.cos(deg2rad(lat2)) * 
-    Math.sin(dLon/2) * Math.sin(dLon/2);
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)); 
-  const distance = R * c; // Distance in miles
-  return Math.round(distance * 10) / 10; // Round to 1 decimal place
-}
-
-function deg2rad(deg: number): number {
-  return deg * (Math.PI/180);
+// Function to simulate MapKit API for finding UK golf courses
+export async function findCoursesWithMapKit(
+  latitude: number,
+  longitude: number,
+  countryFilter: 'UK' | 'All' = 'All',
+  searchTerm: string = ''
+): Promise<GolfCourse[]> {
+  // Simulate API delay
+  await new Promise(resolve => setTimeout(resolve, 500));
+  
+  let filteredCourses = countryFilter === 'UK' ? ukCourses : sampleCourses;
+  
+  // If search term provided, filter by name
+  if (searchTerm) {
+    filteredCourses = filteredCourses.filter(course => 
+      course.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      course.address.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+  }
+  
+  // Add distances
+  const coursesWithDistance = filteredCourses.map(course => {
+    const distance = calculateDistance(
+      latitude, 
+      longitude, 
+      course.location.latitude, 
+      course.location.longitude
+    );
+    
+    return {
+      ...course,
+      distance
+    };
+  });
+  
+  // Sort by distance
+  return coursesWithDistance.sort((a, b) => (a.distance || 0) - (b.distance || 0));
 }

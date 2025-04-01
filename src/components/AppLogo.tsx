@@ -21,7 +21,7 @@ const AppLogo: React.FC<AppLogoProps> = ({ size = 'md', showText = true }) => {
         className={sizeClasses[size]}
       />
       {showText && (
-        <span className="ml-2 text-xl font-bold text-golf-green">Fore</span>
+        <span className="ml-2 text-xl font-bold text-gray-800">Fore</span>
       )}
     </div>
   );

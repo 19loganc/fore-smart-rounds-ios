@@ -63,21 +63,21 @@ export default {
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
 				},
-				// Golf app specific colors
+				// Golf app specific colors - more subtle versions
 				'golf-green': {
-					DEFAULT: '#2C5F2D',
-					light: '#97BC62',
-					dark: '#1A4220',
+					DEFAULT: '#4A7C4A',
+					light: '#A9C9A9',
+					dark: '#355E35',
 				},
 				'golf-sand': {
-					DEFAULT: '#E6DEBD',
-					light: '#F5F1E0',
-					dark: '#C9BF96',
+					DEFAULT: '#F0EBD8',
+					light: '#F7F4E9',
+					dark: '#E0D8B8',
 				},
 				'golf-sky': {
-					DEFAULT: '#87CEEB',
-					light: '#B7E1F7',
-					dark: '#5A99B8',
+					DEFAULT: '#A3D5F0',
+					light: '#D1E9F7',
+					dark: '#7AB3D5',
 				},
 			},
 			borderRadius: {
