@@ -1,0 +1,22 @@
+
+{
+  "name": "Fore - Smart Golf Companion",
+  "short_name": "Fore",
+  "description": "Your smart golf companion for accurate yardages, club recommendations, course navigation, and score tracking.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f9fafb",
+  "theme_color": "#2C5F2D",
+  "icons": [
+    {
+      "src": "/lovable-uploads/f4760ab3-0174-4cf3-a149-1298e01a4d64.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/lovable-uploads/f4760ab3-0174-4cf3-a149-1298e01a4d64.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
