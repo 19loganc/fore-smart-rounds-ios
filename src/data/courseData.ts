@@ -98,6 +98,44 @@ export const sampleCourses: GolfCourse[] = [
     holes: 18,
     website: "https://www.carnoustiegolflinks.com",
     imageUrl: "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+  },
+  // Added Belfairs Golf Course
+  {
+    id: "belfairs",
+    name: "Belfairs Golf Course",
+    location: {
+      latitude: 51.5451,
+      longitude: 0.6413
+    },
+    address: "Eastwood Rd N, Leigh-on-Sea SS9 4LR, United Kingdom",
+    holes: 18,
+    website: "https://www.belfairsgolfclub.com",
+    imageUrl: "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+  },
+  // Added more UK golf courses
+  {
+    id: "sunningdale",
+    name: "Sunningdale Golf Club",
+    location: {
+      latitude: 51.3923,
+      longitude: -0.6307
+    },
+    address: "Ridgemount Rd, Sunningdale, Ascot SL5 9RR, United Kingdom",
+    holes: 18,
+    website: "https://www.sunningdale-golfclub.co.uk",
+    imageUrl: "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+  },
+  {
+    id: "the-berkshire",
+    name: "The Berkshire Golf Club",
+    location: {
+      latitude: 51.3830,
+      longitude: -0.6747
+    },
+    address: "Swinley Rd, Ascot SL5 8AY, United Kingdom",
+    holes: 18,
+    website: "https://www.theberkshire.co.uk",
+    imageUrl: "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
   }
 ];
 
@@ -129,7 +167,7 @@ export function getNearestCourses(
   latitude: number, 
   longitude: number, 
   countryFilter?: 'UK' | 'All',
-  limit: number = 10
+  limit: number = 20 // Increased limit to show more courses
 ): GolfCourse[] {
   // Filter courses based on country if specified
   const coursesToSearch = countryFilter === 'UK' ? ukCourses : sampleCourses;
@@ -163,7 +201,7 @@ export async function findCoursesWithMapKit(
   searchTerm: string = ''
 ): Promise<GolfCourse[]> {
   // Simulate API delay
-  await new Promise(resolve => setTimeout(resolve, 500));
+  await new Promise(resolve => setTimeout(resolve, 300));
   
   let filteredCourses = countryFilter === 'UK' ? ukCourses : sampleCourses;
   

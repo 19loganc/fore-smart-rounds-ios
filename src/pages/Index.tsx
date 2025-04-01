@@ -1,3 +1,4 @@
+
 import { Link } from "react-router-dom";
 import { useSettings } from "@/context/SettingsContext";
 import { SkillLevel } from "@/types/golf";

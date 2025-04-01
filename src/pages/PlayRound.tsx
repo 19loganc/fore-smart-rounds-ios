@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { MapPin, Flag, ChevronLeft, Compass } from "lucide-react";
@@ -55,7 +54,7 @@ const PlayRound = () => {
     fetchCourse();
   }, [courseId, navigate, toast]);
 
-  // Start GPS tracking
+  // Start GPS tracking with increased timeout
   useEffect(() => {
     if (!navigator.geolocation) {
       toast({
@@ -85,7 +84,8 @@ const PlayRound = () => {
           variant: "destructive",
         });
       },
-      { enableHighAccuracy: true, maximumAge: 10000, timeout: 10000 }
+      // Increased timeout to 30 seconds and reduced the maximum age of cached positions
+      { enableHighAccuracy: true, maximumAge: 5000, timeout: 30000 }
     );
 
     setWatchId(id);
@@ -145,7 +145,7 @@ const PlayRound = () => {
     <div className="min-h-screen bg-gray-50">
       <NavBar />
       
-      <div className="container mx-auto px-4 py-6 pb-20">
+      <div className="container mx-auto px-4 py-4 pb-20">
         <div className="flex items-center mb-4">
           <Button 
             variant="outline" 
@@ -159,59 +159,20 @@ const PlayRound = () => {
           <h1 className="text-2xl font-bold text-golf-green">{course.name}</h1>
         </div>
         
-        <div className="bg-white rounded-xl shadow-md overflow-hidden mb-6">
-          <div 
-            className="h-48 w-full bg-cover bg-center"
-            style={{ backgroundImage: `url(${course.imageUrl})` }}
-          ></div>
-          
-          <div className="p-4">
-            <div className="flex items-center text-gray-600 mb-2">
-              <MapPin className="h-4 w-4 mr-2" />
-              <span className="text-sm">{course.address}</span>
-            </div>
-            
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center">
-                <Flag className="h-5 w-5 text-golf-green mr-2" />
-                <span className="text-lg font-medium">Hole {currentHole} of {course.holes}</span>
-              </div>
-              
-              <div className="flex gap-2">
-                <Button 
-                  variant="outline" 
-                  size="sm" 
-                  onClick={() => setCurrentHole(prev => Math.max(prev - 1, 1))}
-                  disabled={currentHole === 1}
-                >
-                  Previous
-                </Button>
-                <Button 
-                  variant="outline" 
-                  size="sm" 
-                  onClick={() => setCurrentHole(prev => Math.min(prev + 1, course.holes))}
-                  disabled={currentHole === course.holes}
-                >
-                  Next
-                </Button>
-              </div>
-            </div>
+        <div className="bg-white rounded-xl shadow-md overflow-hidden mb-4">
+          <div className="flex items-center text-gray-600 px-4 py-2 border-b">
+            <MapPin className="h-4 w-4 mr-2" />
+            <span className="text-sm">{course.address}</span>
           </div>
-        </div>
-        
-        <div className="mb-6 p-4 bg-white rounded-xl shadow-md">
-          <h2 className="text-lg font-semibold mb-3">Course Location</h2>
           
-          <div className="bg-gray-200 rounded-lg h-64 mb-4 relative overflow-hidden">
-            {/* Display an iframe with Apple Maps for the course location */}
+          <div className="h-[50vh] w-full relative overflow-hidden">
             <iframe 
               title="Course Map"
               className="absolute inset-0 w-full h-full border-none"
-              src={`https://maps.apple.com/?q=${encodeURIComponent(course.name)}&ll=${course.location.latitude},${course.location.longitude}&z=15&t=m`}
+              src={`https://maps.apple.com/?q=${encodeURIComponent(course.name)}&ll=${course.location.latitude},${course.location.longitude}&z=16&t=k`}
               allowFullScreen
             ></iframe>
             
-            {/* Overlay position info on the map */}
             {position && (
               <div className="absolute bottom-0 left-0 right-0 bg-white bg-opacity-90 p-3">
                 <p className="text-sm font-medium">Your current position</p>
@@ -220,6 +181,32 @@ const PlayRound = () => {
                 </p>
               </div>
             )}
+          </div>
+        </div>
+        
+        <div className="flex items-center justify-between mb-4 bg-white p-4 rounded-xl shadow-md">
+          <div className="flex items-center">
+            <Flag className="h-5 w-5 text-golf-green mr-2" />
+            <span className="text-lg font-medium">Hole {currentHole} of {course.holes}</span>
+          </div>
+          
+          <div className="flex gap-2">
+            <Button 
+              variant="outline" 
+              size="sm" 
+              onClick={() => setCurrentHole(prev => Math.max(prev - 1, 1))}
+              disabled={currentHole === 1}
+            >
+              Previous
+            </Button>
+            <Button 
+              variant="outline" 
+              size="sm" 
+              onClick={() => setCurrentHole(prev => Math.min(prev + 1, course.holes))}
+              disabled={currentHole === course.holes}
+            >
+              Next
+            </Button>
           </div>
         </div>
         
